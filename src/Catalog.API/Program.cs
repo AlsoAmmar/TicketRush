@@ -1,6 +1,5 @@
 using Catalog.API.Endpoints;
 using Catalog.Application;
-using Catalog.Infrastructure;
 using Catalog.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +14,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+await app.Services.SeedDatabaseAsync();
 
 app.UseHttpsRedirection();
 app.MapEventsEndpoint();
