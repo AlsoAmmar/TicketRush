@@ -6,4 +6,13 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\..\..\..\..\src\Services\Catalog\Catalog.Application\Catalog.Application.csproj" />
+      <ProjectReference Include="..\..\..\..\..\..\..\src\Services\Catalog\Catalog.Infrastructure\Catalog.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="xunit.v3" Version="4.0.3" />
+    </ItemGroup>
+
 </Project>
