@@ -12,4 +12,6 @@
   <Folder Name="/tests/" />
   <Folder Name="/tests/Services/" />
   <Folder Name="/tests/Services/Catalog/" />
+  <Folder Name="/tests/Services/Catalog/Application/" />
+  <Folder Name="/tests/Services/Catalog/Application/Events/" />
 </Solution>
