@@ -14,7 +14,5 @@
   <Folder Name="/tests/Services/Catalog/" />
   <Folder Name="/tests/Services/Catalog/Application/" />
   <Folder Name="/tests/Services/Catalog/Application/UnitTests/" />
-  <Folder Name="/tests/Services/Catalog/Application/UnitTests/Events/">
-    <Project Path="GetEvent/GetEvent.csproj" />
-  </Folder>
+  <Folder Name="/tests/Services/Catalog/Application/UnitTests/Events/" />
 </Solution>
