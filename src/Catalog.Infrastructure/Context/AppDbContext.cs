@@ -1,0 +1,13 @@
+using Catalog.Application.Abstractions.Data;
+using Catalog.Domain.Events;
+using Catalog.Domain.Venues;
+using Microsoft.EntityFrameworkCore;
+
+namespace Catalog.Infrastructure.Context;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), ICatalogDbContext
+{
+    public DbSet<Venue> Venues { get; set; }
+    public DbSet<Event> Events { get; set; }
+    public DbSet<EventSeat> EventSeats { get; set; }
+}
