@@ -10,4 +10,14 @@
       <ProjectReference Include="..\Catalog.Domain\Catalog.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Features\Events\Commands\" />
+      <Folder Include="Features\Events\Queries\GetEventById\" />
+      <Folder Include="Features\Events\Queries\GetEvent\" />
+    </ItemGroup>
+
 </Project>

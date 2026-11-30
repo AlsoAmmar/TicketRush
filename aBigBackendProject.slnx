@@ -9,4 +9,7 @@
     <Project Path="src/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Services/Notifications/" />
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Services/" />
+  <Folder Name="/tests/Services/Catalog/" />
 </Solution>
