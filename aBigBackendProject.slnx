@@ -3,10 +3,10 @@
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Booking/" />
   <Folder Name="/src/Services/Catalog/">
-    <Project Path="src/Catalog.API/Catalog.API.csproj" />
-    <Project Path="src/Catalog.Application/Catalog.Application.csproj" />
-    <Project Path="src/Catalog.Domain/Catalog.Domain.csproj" />
-    <Project Path="src/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
+    <Project Path="src/Services/Catalog/Catalog.API/Catalog.API.csproj" />
+    <Project Path="src/Services/Catalog/Catalog.Application/Catalog.Application.csproj" />
+    <Project Path="src/Services/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
+    <Project Path="src/Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Services/Notifications/" />
   <Folder Name="/tests/" />
@@ -14,5 +14,7 @@
   <Folder Name="/tests/Services/Catalog/" />
   <Folder Name="/tests/Services/Catalog/Application/" />
   <Folder Name="/tests/Services/Catalog/Application/UnitTests/" />
-  <Folder Name="/tests/Services/Catalog/Application/UnitTests/Events/" />
+  <Folder Name="/tests/Services/Catalog/Application/UnitTests/Events/">
+    <Project Path="tests/Services/Catalog/Application/UnitTests/Events/GetEvent/GetEvent.csproj" />
+  </Folder>
 </Solution>
