@@ -1,13 +1,15 @@
+using Catalog.Application.Abstractions.Caching;
 using Catalog.Application.Abstractions.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Application.Features.Events.Queries.GetEvent;
 
-public class GetEventHandler(ICatalogDbContext db)
+public class GetEventHandler(ICatalogDbContext db, ICacheService cache)
 {
     public async Task<List<EventSummeryDto>> Handle(GetEventQuery request)
     {
-        List<EventSummeryDto> eventSummery = await (
+        string cacheKey = "events";
+        List<EventSummeryDto> eventSummery = await cache.GetOrCreateAsync(cacheKey, async () => await (
             from events in db.Events.AsNoTracking()
             join venues in db.Venues.AsNoTracking()
                 on events.VenueId equals venues.Id
@@ -17,8 +19,8 @@ public class GetEventHandler(ICatalogDbContext db)
                 venues.Name,
                 events.StartsAt,
                 events.Seats.Count
-                )
-            ).ToListAsync();
+            )
+        ).ToListAsync());
 
         return eventSummery;
     }

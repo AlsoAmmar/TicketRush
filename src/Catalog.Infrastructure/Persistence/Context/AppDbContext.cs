@@ -3,7 +3,7 @@ using Catalog.Domain.Events;
 using Catalog.Domain.Venues;
 using Microsoft.EntityFrameworkCore;
 
-namespace Catalog.Infrastructure.Context;
+namespace Catalog.Infrastructure.Persistence.Context;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), ICatalogDbContext
 {
