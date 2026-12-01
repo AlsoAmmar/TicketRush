@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
-namespace GetEvent;
+namespace Catalog.UnitTests.Events;
 
 public class GetEventsHandlerTests : IDisposable
 {

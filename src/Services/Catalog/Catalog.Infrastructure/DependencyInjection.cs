@@ -8,7 +8,7 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Catalog.Infrastructure.Persistence;
+namespace Catalog.Infrastructure;
 
 public static class DependencyInjection
 {

@@ -1,5 +1,6 @@
 using Catalog.API.Endpoints;
 using Catalog.Application;
+using Catalog.Infrastructure;
 using Catalog.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
