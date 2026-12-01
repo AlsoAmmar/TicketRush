@@ -11,10 +11,7 @@
   <Folder Name="/src/Services/Notifications/" />
   <Folder Name="/tests/" />
   <Folder Name="/tests/Services/" />
-  <Folder Name="/tests/Services/Catalog/" />
-  <Folder Name="/tests/Services/Catalog/Application/" />
-  <Folder Name="/tests/Services/Catalog/Application/UnitTests/" />
-  <Folder Name="/tests/Services/Catalog/Application/UnitTests/Events/">
-    <Project Path="tests/Services/Catalog/Application/UnitTests/Events/GetEvent/GetEvent.csproj" />
+  <Folder Name="/tests/Services/Catalog/">
+    <Project Path="tests/Services/Catalog/Catalog.UnitTests/Catalog.UnitTests.csproj" />
   </Folder>
 </Solution>

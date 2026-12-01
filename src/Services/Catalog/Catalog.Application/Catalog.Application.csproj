@@ -16,9 +16,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Abstractions\Features\" />
       <Folder Include="Features\Events\Commands\" />
       <Folder Include="Features\Events\Queries\GetEventById\" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <InternalsVisibleTo Include="Catalog.UnitTests"/>
     </ItemGroup>
 
 </Project>

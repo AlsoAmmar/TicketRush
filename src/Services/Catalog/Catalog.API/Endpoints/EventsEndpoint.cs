@@ -1,3 +1,4 @@
+using Catalog.Application.Abstractions.Features;
 using Catalog.Application.Features.Events.Queries.GetEvent;
 
 namespace Catalog.API.Endpoints;
@@ -8,7 +9,7 @@ public static class EventsEndpoint
     {
         var eventGroup = app.MapGroup("/api/events");
 
-        eventGroup.MapGet("/", async (GetEventHandler handler, CancellationToken ct) =>
+        eventGroup.MapGet("/", async (IQueryHandler<GetEventQuery, List<EventSummeryDto>> handler, CancellationToken ct) =>
         {
             var events = await handler.Handle(new GetEventQuery());
             return Results.Ok(events);

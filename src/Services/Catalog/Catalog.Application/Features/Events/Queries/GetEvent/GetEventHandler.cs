@@ -1,10 +1,11 @@
 using Catalog.Application.Abstractions.Caching;
 using Catalog.Application.Abstractions.Data;
+using Catalog.Application.Abstractions.Features;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Application.Features.Events.Queries.GetEvent;
 
-public class GetEventHandler(ICatalogDbContext db, ICacheService cache)
+internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventQuery, List<EventSummeryDto>>
 {
     public async Task<List<EventSummeryDto>> Handle(GetEventQuery request)
     {
