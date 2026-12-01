@@ -46,8 +46,8 @@ public class GetEventsHandlerTests : IDisposable
 
 public class FakeCacheService : ICacheService
 {
-    public Task<T> GetOrCreateAsync<T>(string key, Func<Task<T>> factory, CancellationToken ct = default)
-        => factory();
+    public ValueTask<T> GetOrCreateAsync<T>(string key, Func<CancellationToken, ValueTask<T>> factory, CancellationToken ct = default)
+        => factory(ct);
 
     public Task RemoveAsync(string key)
         => Task.CompletedTask;

@@ -5,9 +5,9 @@ namespace Catalog.Infrastructure.Cache;
 
 public class HybridCacheService(HybridCache cache) : ICacheService
 {
-    public async Task<T> GetOrCreateAsync<T>(string key, Func<Task<T>> factory, CancellationToken ct = default)
+    public async ValueTask<T> GetOrCreateAsync<T>(string key, Func<CancellationToken, ValueTask<T>> factory, CancellationToken ct = default)
     {
-        return await cache.GetOrCreateAsync(key, _ => new ValueTask<T>(factory()), cancellationToken: ct);
+        return await cache.GetOrCreateAsync(key, factory, cancellationToken: ct);
     }
 
     public async Task RemoveAsync(string key)

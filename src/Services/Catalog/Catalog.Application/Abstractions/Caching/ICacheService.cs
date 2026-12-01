@@ -2,6 +2,6 @@ namespace Catalog.Application.Abstractions.Caching;
 
 public interface ICacheService
 {
-    public Task<T> GetOrCreateAsync<T> (string key, Func<Task<T>> factory, CancellationToken ct = default);
+    public ValueTask<T> GetOrCreateAsync<T> (string key, Func<CancellationToken, ValueTask<T>> factory, CancellationToken ct = default);
     public Task RemoveAsync (string key);
 }

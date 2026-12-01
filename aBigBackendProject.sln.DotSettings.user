@@ -4,6 +4,6 @@
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=69ac5b1e_002Dbd5a_002D4c9a_002D9c84_002D8e07101ff9e9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="HandleAsync_WhenNoProductExist_ReturnEmptyList" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
-    &lt;TestId&gt;xUnit::223412BB-C9F2-6B7E-1C3C-89B81892C485::net11.0::GetEvent.GetEventsHandlerTests.HandleAsync_WhenNoProductExist_ReturnEmptyList&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::22223A88-2A7A-D212-B4BD-6F2E553C7D25::net11.0::GetEvent.GetEventsHandlerTests.HandleAsync_WhenNoProductExist_ReturnEmptyList&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

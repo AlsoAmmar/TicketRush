@@ -9,7 +9,7 @@ public class GetEventHandler(ICatalogDbContext db, ICacheService cache)
     public async Task<List<EventSummeryDto>> Handle(GetEventQuery request)
     {
         string cacheKey = "events";
-        List<EventSummeryDto> eventSummery = await cache.GetOrCreateAsync(cacheKey, async () => await (
+        List<EventSummeryDto> eventSummery = await cache.GetOrCreateAsync(cacheKey, async entry => await (
             from events in db.Events.AsNoTracking()
             join venues in db.Venues.AsNoTracking()
                 on events.VenueId equals venues.Id
@@ -20,7 +20,7 @@ public class GetEventHandler(ICatalogDbContext db, ICacheService cache)
                 events.StartsAt,
                 events.Seats.Count
             )
-        ).ToListAsync());
+        ).ToListAsync(cancellationToken: entry));
 
         return eventSummery;
     }
