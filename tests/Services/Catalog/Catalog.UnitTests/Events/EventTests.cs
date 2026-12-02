@@ -48,7 +48,6 @@ public class FakeCacheService : ICacheService
 {
     public ValueTask<T> GetOrCreateAsync<T>(string key, Func<CancellationToken, ValueTask<T>> factory, CancellationToken ct = default)
         => factory(ct);
-
     
     public Task RemoveAsync(string key)
         => Task.CompletedTask;
