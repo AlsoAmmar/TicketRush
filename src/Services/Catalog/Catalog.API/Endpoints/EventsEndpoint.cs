@@ -16,6 +16,8 @@ public static class EventsEndpoint
             return Results.Ok(events);
         });
 
+        
+
         eventGroup.MapGet("/{id:guid}", async (Guid id, IQueryHandler<GetEventByIdQuery, EventDto?> handler, CancellationToken ct) =>
         {
             var eventDto = await handler.Handle(new  GetEventByIdQuery { Id = id });
