@@ -7,9 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Application.Features.Events.Queries.GetEventById;
 
-public class GetEventByIdHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventByIdQuery, Result<EventDto?>>
+public class GetEventByIdHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventByIdQuery, Result<EventDto>>
 {
-    public async Task<Result<EventDto?>> Handle(GetEventByIdQuery query)
+    public async Task<Result<EventDto>> Handle(GetEventByIdQuery query)
     {
         string cacheKey = $"event:{query.Id}";
 
