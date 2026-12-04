@@ -1,5 +1,11 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/BuildingBlocks/Common/">
+    <Project Path="src/BuildingBlocks/Common/Results/Results.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/Contracts/" />
+  <Folder Name="/src/BuildingBlocks/Protos/" />
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Booking/" />
   <Folder Name="/src/Services/Catalog/">

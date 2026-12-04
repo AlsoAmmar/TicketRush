@@ -1,5 +1,6 @@
 using Catalog.Application.Abstractions.Caching;
 using Catalog.Application.Features.Events.Queries.GetEvent;
+using Catalog.Application.Features.Events.Queries.GetEventSeats;
 using Catalog.Infrastructure.Persistence.Context;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -7,13 +8,13 @@ using Xunit;
 
 namespace Catalog.UnitTests.Events;
 
-public class GetEventsHandlerTests : IDisposable
+public class EventTests : IDisposable
 {
     private readonly SqliteConnection _connection;
     private readonly AppDbContext _dbContext;
     private readonly ICacheService _cache;
 
-    public GetEventsHandlerTests()
+    public EventTests()
     {
         _connection = new SqliteConnection("Filename=:memory:");
         _connection.Open();

@@ -1,3 +1,3 @@
 namespace Results;
 
-public record Results();
+public union Results<T>(T, Error);

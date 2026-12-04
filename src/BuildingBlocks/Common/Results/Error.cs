@@ -1,3 +1,3 @@
 namespace Results;
 
-public record Error();
+public record Error(string Code, string Description);
