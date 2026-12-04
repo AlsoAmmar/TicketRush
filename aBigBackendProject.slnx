@@ -2,7 +2,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/" />
   <Folder Name="/src/BuildingBlocks/Common/">
-    <Project Path="src/BuildingBlocks/Common/Results/Results.csproj" />
+    <Project Path="src\BuildingBlocks\Common\Result\Result.csproj" />
   </Folder>
   <Folder Name="/src/BuildingBlocks/Contracts/" />
   <Folder Name="/src/BuildingBlocks/Protos/" />
