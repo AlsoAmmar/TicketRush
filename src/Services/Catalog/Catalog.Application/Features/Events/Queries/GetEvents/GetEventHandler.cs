@@ -3,7 +3,7 @@ using Catalog.Application.Abstractions.Data;
 using Catalog.Application.Abstractions.Features;
 using Microsoft.EntityFrameworkCore;
 
-namespace Catalog.Application.Features.Events.Queries.GetEvent;
+namespace Catalog.Application.Features.Events.Queries.GetEvents;
 
 internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventQuery, List<EventSummeryDto>>
 {
@@ -21,7 +21,7 @@ internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache)
                 events.VenueId,
                 venues.Name,
                 events.StartsAt,
-                events.Seats.Count
+                events.EventSeats.Count
             )
         ).ToListAsync(cancellationToken: ct));
 

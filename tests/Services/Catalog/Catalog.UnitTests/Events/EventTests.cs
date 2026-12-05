@@ -1,5 +1,5 @@
 using Catalog.Application.Abstractions.Caching;
-using Catalog.Application.Features.Events.Queries.GetEvent;
+using Catalog.Application.Features.Events.Queries.GetEvents;
 using Catalog.Application.Features.Events.Queries.GetEventSeats;
 using Catalog.Infrastructure.Persistence.Context;
 using Microsoft.Data.Sqlite;

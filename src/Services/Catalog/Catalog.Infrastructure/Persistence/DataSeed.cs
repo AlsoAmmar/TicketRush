@@ -1,4 +1,5 @@
 using Catalog.Domain.Events;
+using Catalog.Domain.Events.Enums;
 using Catalog.Domain.Venues;
 using Catalog.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
@@ -18,12 +19,25 @@ public static class DataSeed
         if (await context.Events.AnyAsync())
             return;
 
-        var venue1 = new Venue { Id = Guid.NewGuid(), Name = "Cairo International Convention Center" };
-        var venue2 = new Venue { Id = Guid.NewGuid(), Name = "Alexandria Opera House" };
+        // 1. Physical seats, created once per venue
+        var venue1Seats = new List<Seat>
+        {
+            new() { Id = Guid.NewGuid(), Section = "VIP",     Row = "A",  Number = "1" },
+            new() { Id = Guid.NewGuid(), Section = "VIP",     Row = "A",  Number = "2" },
+            new() { Id = Guid.NewGuid(), Section = "General", Row = "B",  Number = "10" }
+        };
 
-        await context.Venues.AddRangeAsync(venue1, venue2);
+        var venue2Seats = new List<Seat>
+        {
+            new() { Id = Guid.NewGuid(), Section = "Front", Row = "1", Number = "1" },
+            new() { Id = Guid.NewGuid(), Section = "Front", Row = "1", Number = "2" }
+        };
 
-        var sampleEvents = new List<Event>
+        var venue1 = new Venue { Id = Guid.NewGuid(), Name = "Venue 1", Seats = venue1Seats };
+        var venue2 = new Venue { Id = Guid.NewGuid(), Name = "Venue 2", Seats = venue2Seats };
+
+        // 2. Events, with one EventSeat per physical seat
+        var events = new List<Event>
         {
             new()
             {
@@ -31,11 +45,11 @@ public static class DataSeed
                 VenueId = venue1.Id,
                 Name = "Conf 2026",
                 StartsAt = DateTime.UtcNow.AddDays(14),
-                Seats =
+                EventSeats =
                 [
-                    new Seat { Id = Guid.NewGuid(), VenueId = venue1.Id, Section = "VIP", Row = "A", Number = "1" },
-                    new Seat { Id = Guid.NewGuid(), VenueId = venue1.Id, Section = "VIP", Row = "A", Number = "2" },
-                    new Seat { Id = Guid.NewGuid(), VenueId = venue1.Id, Section = "General", Row = "B", Number = "10" }
+                    new EventSeat { Id = Guid.NewGuid(), SeatId = venue1Seats[0].Id, Price = 500m, Status = SeatStatus.Available },
+                    new EventSeat { Id = Guid.NewGuid(), SeatId = venue1Seats[1].Id, Price = 500m, Status = SeatStatus.Available },
+                    new EventSeat { Id = Guid.NewGuid(), SeatId = venue1Seats[2].Id, Price = 150m, Status = SeatStatus.Available }
                 ]
             },
             new()
@@ -44,16 +58,16 @@ public static class DataSeed
                 VenueId = venue2.Id,
                 Name = "Microservices Architecture Workshop",
                 StartsAt = DateTime.UtcNow.AddDays(30),
-                Seats =
+                EventSeats =
                 [
-                    new Seat { Id = Guid.NewGuid(), VenueId = venue2.Id, Section = "Front", Row = "1", Number = "1" },
-                    new Seat { Id = Guid.NewGuid(), VenueId = venue2.Id, Section = "Front", Row = "1", Number = "2" }
+                    new EventSeat { Id = Guid.NewGuid(), SeatId = venue2Seats[0].Id, Price = 300m, Status = SeatStatus.Available },
+                    new EventSeat { Id = Guid.NewGuid(), SeatId = venue2Seats[1].Id, Price = 300m, Status = SeatStatus.Available }
                 ]
             }
         };
 
-        await context.Events.AddRangeAsync(sampleEvents);
-
+        context.Venues.AddRange(venue1, venue2);
+        context.Events.AddRange(events);
         await context.SaveChangesAsync();
     }
 

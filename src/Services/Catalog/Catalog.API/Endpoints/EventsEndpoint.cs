@@ -1,5 +1,5 @@
 using Catalog.Application.Abstractions.Features;
-using Catalog.Application.Features.Events.Queries.GetEvent;
+using Catalog.Application.Features.Events.Queries.GetEvents;
 using Catalog.Application.Features.Events.Queries.GetEventById;
 using Catalog.Application.Features.Events.Queries.GetEventSeats;
 using Catalog.Domain.Events;

@@ -26,7 +26,7 @@ public class GetEventSeatHandler(ICatalogDbContext db, ICacheService cache) : IQ
 
             return eventSeats;
         }
-        catch (ArgumentNullException e)
+        catch (ArgumentNullException)
         {
             return EventErrors.NotFound(query.Id);
         }

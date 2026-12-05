@@ -17,7 +17,7 @@ public class GetEventByIdHandler(ICatalogDbContext db, ICacheService cache) : IQ
             cacheKey,
             async ct => await db.Events
                 .Where(e => e.Id == query.Id)
-                .Select(e => new EventDto(e.Name, e.StartsAt, e.Seats))
+                .Select(e => new EventDto(e.Name, e.StartsAt, e.EventSeats))
                 .FirstOrDefaultAsync(ct));
 
         if (eventDto is null) return EventErrors.NotFound(query.Id);

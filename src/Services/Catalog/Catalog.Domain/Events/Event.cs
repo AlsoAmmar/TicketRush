@@ -9,6 +9,6 @@ public class Event : Entity
     public Guid VenueId { get; set; }
     public string Name { get; set; } = "";
     public DateTime StartsAt { get; set; }
-    public List<Seat> Seats { get; set; } = [];
+    public List<EventSeat> EventSeats { get; set; } = [];
     public EventStatus Status { get; set; }
 }
