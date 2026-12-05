@@ -17,7 +17,7 @@ public class GetEventSeatHandler(ICatalogDbContext db, ICacheService cache) : IQ
         {
             List<EventSeatDto> eventSeats = await cache.GetOrCreateAsync(
                 cacheKey,
-                async ct => await db.EventSeats
+                async ct => await db.EventSeats.AsNoTracking()
                     .Where(e => e.EventId == query.Id)
                     .Join(db.Events, s => s.EventId, e => e.Id,
                         (s, e) => new EventSeatDto(s.SeatId, s.Price, s.Status, e.Status))

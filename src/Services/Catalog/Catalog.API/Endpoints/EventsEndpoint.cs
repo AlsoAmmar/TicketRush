@@ -1,9 +1,10 @@
+using Catalog.API.Extensions;
 using Catalog.Application.Abstractions.Features;
 using Catalog.Application.Features.Events.Queries.GetEvents;
 using Catalog.Application.Features.Events.Queries.GetEventById;
 using Catalog.Application.Features.Events.Queries.GetEventSeats;
-using Catalog.Domain.Events;
 using Common.Result;
+using EventSeatDto = Catalog.Application.Features.Events.Queries.GetEventSeats.EventSeatDto;
 
 namespace Catalog.API.Endpoints;
 
@@ -25,8 +26,7 @@ public static class EventsEndpoint
             return result! switch
             {
                 EventDto eventDto => Results.Ok(eventDto),
-                Error { Code: EventErrors.Codes.NotFoundCode } error => Results.NotFound(error),
-                Error error => Results.Problem(error.Description),
+                Error error => error.Match(),
             };
         });
 
@@ -36,8 +36,7 @@ public static class EventsEndpoint
             return result! switch
             {
                 List<EventSeatDto> eventSeatsDtos => Results.Ok(eventSeatsDtos),
-                Error { Code: EventErrors.Codes.NotFoundCode } error => Results.NotFound(error),
-                Error error => Results.Problem(error.Description)
+                Error error => error.Match()
             };
         });
         

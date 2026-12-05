@@ -1,5 +1,5 @@
 @HostAddress = http://localhost:5260
-@id = eb66b132-6986-4c07-8c38-20ed4947bdff
+@id = fa966ba9-c7b3-4051-8ce6-c4d8e5a9e727
 
 GET {{HostAddress}}/openapi/v1.json
 Accept: application/json
