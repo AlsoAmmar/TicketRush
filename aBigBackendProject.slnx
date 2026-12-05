@@ -5,7 +5,9 @@
     <Project Path="src\BuildingBlocks\Common\Result\Result.csproj" />
   </Folder>
   <Folder Name="/src/BuildingBlocks/Contracts/" />
-  <Folder Name="/src/BuildingBlocks/Protos/" />
+  <Folder Name="/src/BuildingBlocks/Protos/">
+    <Project Path="src/BuildingBlocks/Protos/Protos/Protos.csproj" />
+  </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Booking/" />
   <Folder Name="/src/Services/Catalog/">

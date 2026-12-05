@@ -3,7 +3,7 @@ using Common.Result;
 
 namespace Catalog.API.Extensions;
 
-public static class ResultsExtensions
+public static class ErrorExtension
 {
     public static IResult Match(this Error error)
     {

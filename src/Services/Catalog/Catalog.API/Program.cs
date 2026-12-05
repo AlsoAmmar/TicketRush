@@ -19,6 +19,8 @@ if (app.Environment.IsDevelopment())
 await app.Services.SeedDatabaseAsync();
 
 app.UseHttpsRedirection();
+
 app.MapEventsEndpoint();
+app.MapVenuesEndpoint();
 
 app.Run();
