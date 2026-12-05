@@ -18,6 +18,7 @@
 
     <ItemGroup>
       <Folder Include="Features\Events\Commands\" />
+      <Folder Include="Features\Venues\GetVenues\" />
     </ItemGroup>
     
     <ItemGroup>
