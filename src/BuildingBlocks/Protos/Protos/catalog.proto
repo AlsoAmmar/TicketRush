@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option csharp_namespace = "Protos";
+package catalog;
+
+service CatalogGrpc{
+  rpc ValidateSeats (ValidateSeatRequest) returns (ValidateSeatResponse);
+}
+
+message ValidateSeatRequest{
+  string event_id = 1;
+  repeated string event_seat_ids = 2;
+}
+
+message ValidateSeatResponse{
+  bool all_valid = 1;
+  string event_name = 2;
+  string starts_at_utc = 3;
+  repeated SeatInfo seats = 4;
+}
+
+message SeatInfo{
+  string event_seat_id = 1;
+  bool is_available = 2;
+  string price = 3;
+  string section = 4;
+  string row = 5;
+  string number = 6;
+}

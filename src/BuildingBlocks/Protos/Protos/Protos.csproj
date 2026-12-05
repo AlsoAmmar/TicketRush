@@ -10,4 +10,8 @@
         <Protobuf Include="catalog.proto" GrpcServices="Both" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Google.Protobuf" Version="3.37.0-rc3" />
+    </ItemGroup>
+
 </Project>
