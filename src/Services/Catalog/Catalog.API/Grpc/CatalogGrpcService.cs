@@ -6,7 +6,7 @@ using Protos;
 
 namespace Catalog.API.Grpc;
 
-public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto?> handler) : CatalogGrpc.CatalogGrpcBase
+public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto?>> handler) : CatalogGrpc.CatalogGrpcBase
 {
     public override Task<ValidateSeatResponse> ValidateSeats(ValidateSeatRequest request, ServerCallContext context)
     {
