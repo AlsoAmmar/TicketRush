@@ -1,7 +1,7 @@
 using Catalog.Application.Abstractions.Caching;
 using Catalog.Application.Abstractions.Data;
 using Catalog.Application.Abstractions.Features;
-using Catalog.Domain.Events;
+using Catalog.Domain.Events.Errors;
 using Common.Result;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,7 +17,7 @@ public class GetEventByIdHandler(ICatalogDbContext db, ICacheService cache) : IQ
             cacheKey,
             async ct => await db.Events.AsNoTracking()
                 .Where(e => e.Id == query.Id)
-                .Select(e => new EventDto(e.Name, e.StartsAt, e.EventSeats.Count))
+                .Select(e => new EventDto(e.Name, e.StartsAt, e.EventSeats.Count, e.Status))
                 .FirstOrDefaultAsync(ct));
 
         if (eventDto is null) return EventErrors.NotFound(query.Id);

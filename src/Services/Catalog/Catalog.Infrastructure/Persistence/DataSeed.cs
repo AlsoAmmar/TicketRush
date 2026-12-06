@@ -1,5 +1,5 @@
-using Catalog.Domain.Events;
-using Catalog.Domain.Events.Enums;
+using Catalog.Domain.Events.Errors;
+using Catalog.Domain.Events.Errors.Enums;
 using Catalog.Domain.Venues;
 using Catalog.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;

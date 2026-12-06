@@ -1,4 +1,4 @@
-using Catalog.Domain.Events.Enums;
+using Catalog.Domain.Events.Errors.Enums;
 
 namespace Catalog.Application.Features.Events.Queries.GetEventSeats;
 

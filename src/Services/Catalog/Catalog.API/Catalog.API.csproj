@@ -17,8 +17,4 @@
       <ProjectReference Include="..\Catalog.Infrastructure\Catalog.Infrastructure.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="GrpcService\" />
-    </ItemGroup>
-
 </Project>

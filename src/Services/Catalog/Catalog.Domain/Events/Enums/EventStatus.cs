@@ -1,4 +1,4 @@
-namespace Catalog.Domain.Events.Enums;
+namespace Catalog.Domain.Events.Errors.Enums;
 
 public enum EventStatus
 {
