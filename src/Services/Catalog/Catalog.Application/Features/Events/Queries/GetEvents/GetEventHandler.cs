@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Application.Features.Events.Queries.GetEvents;
 
-internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventQuery, List<EventSummeryDto>?>
+internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<GetEventQuery, List<EventSummeryDto>>
 {
-    public async Task<List<EventSummeryDto>?> Handle(GetEventQuery request)
+    public async Task<List<EventSummeryDto>> Handle(GetEventQuery request)
     {
         string cacheKey = "events";
         List<EventSummeryDto> eventSummery = await cache.GetOrCreateAsync(

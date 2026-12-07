@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Application.Features.Events.Queries.ValidateSeats;
 
-public class ValidateSeatHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto?>>
+public class ValidateSeatHandler(ICatalogDbContext db, ICacheService cache) : IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto>>
 {
-    public async Task<Result<ValidateSeatDto?>> Handle(ValidateSeatQuery query)
+    public async Task<Result<ValidateSeatDto>> Handle(ValidateSeatQuery query)
     {
         string cacheKey = $"event:{query.EventId}";
         var requestedIds = query.EventSeatIds.Distinct().ToList();

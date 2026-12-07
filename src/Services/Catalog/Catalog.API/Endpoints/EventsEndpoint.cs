@@ -14,10 +14,10 @@ public static class EventsEndpoint
     {
         var eventGroup = app.MapGroup("/api/events");
 
-        eventGroup.MapGet("/", async (IQueryHandler<GetEventQuery, List<EventSummeryDto>?> handler) =>
+        eventGroup.MapGet("/", async (IQueryHandler<GetEventQuery, List<EventSummeryDto>> handler) =>
         {
             var events = await handler.Handle(new GetEventQuery());
-            return events != null ? Results.Ok(events) : Results.Empty;
+            return Results.Ok(events);
         });
 
         eventGroup.MapGet("/{id:guid}", async (Guid id, IQueryHandler<GetEventByIdQuery, Result<EventDto>> handler) =>
