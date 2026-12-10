@@ -1,10 +1,10 @@
 using System.Globalization;
 using Catalog.Application.Abstractions.Features;
 using Catalog.Application.Features.Events.Queries.ValidateSeats;
-using Catalog.Domain.Common;
 using Common.Result;
 using Grpc.Core;
 using Protos;
+using Catalog.API.Extensions;
 
 namespace Catalog.API.Grpc;
 
@@ -31,7 +31,7 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
         return result! switch
         {
             ValidateSeatDto dto => ToResponse(dto),
-            Error error => throw new RpcException(new Status(ToStatusCode(error), error.Description))
+            Error error => throw new RpcException(new Status(error.ToStatusCode(), error.Description))
         };
     }
 
@@ -55,16 +55,5 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
         }));
 
         return reply;
-    }
-
-    private static StatusCode ToStatusCode(Error error)
-    {
-        return error.Code switch
-        {
-            ErrorCodes.NotFoundCode => StatusCode.NotFound,
-            ErrorCodes.AlreadyCancelledCode => StatusCode.Cancelled,
-            ErrorCodes.NoSeatsRequestedCode => StatusCode.InvalidArgument,
-            _ => StatusCode.Internal
-        };
     }
 }

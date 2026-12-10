@@ -1,11 +1,12 @@
 using Catalog.Domain.Common;
 using Common.Result;
+using Grpc.Core;
 
 namespace Catalog.API.Extensions;
 
 public static class ErrorExtension
 {
-    public static IResult Match(this Error error)
+    internal static IResult Match(this Error error)
     {
         return Results.Problem(
             statusCode: error.Code switch
@@ -16,5 +17,16 @@ public static class ErrorExtension
             },
             title: error.Code,
             detail: error.Description);
+    }
+    
+    internal static StatusCode ToStatusCode(this Error error)
+    {
+        return error.Code switch
+        {
+            ErrorCodes.NotFoundCode => StatusCode.NotFound,
+            ErrorCodes.AlreadyCancelledCode => StatusCode.Cancelled,
+            ErrorCodes.NoSeatsRequestedCode => StatusCode.InvalidArgument,
+            _ => StatusCode.Internal
+        };
     }
 }

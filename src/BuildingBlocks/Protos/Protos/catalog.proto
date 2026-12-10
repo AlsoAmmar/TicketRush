@@ -5,6 +5,7 @@ package catalog;
 
 service CatalogGrpc{
   rpc ValidateSeats (ValidateSeatRequest) returns (ValidateSeatResponse);
+  rpc GetSeatPrices (GetSeatPricesRequest) returns (GetSeatPricesResponse);
 }
 
 message ValidateSeatRequest{
@@ -26,4 +27,17 @@ message SeatInfo{
   string section = 4;
   string row = 5;
   string number = 6;
+}
+
+message GetSeatPricesRequest{
+  string event_id = 1;
+}
+
+message GetSeatPricesResponse{
+  repeated SeatPricesInfo seat_prices = 1;
+}
+
+message SeatPricesInfo{
+  string seat_id = 1;
+  string price = 2;
 }
