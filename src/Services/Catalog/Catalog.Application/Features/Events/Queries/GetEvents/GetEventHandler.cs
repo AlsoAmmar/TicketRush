@@ -9,6 +9,10 @@ internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache)
 {
     public async Task<List<EventSummeryDto>> Handle(GetEventQuery request)
     {
+        var orphaned = await db.Events.Where(e => !db.Venues.Any(v => v.Id == e.VenueId)).CountAsync();
+        
+        Console.WriteLine($"{orphaned}");
+        
         string cacheKey = "events";
         List<EventSummeryDto> eventSummery = await cache.GetOrCreateAsync(
             cacheKey,

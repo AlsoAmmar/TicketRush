@@ -6,7 +6,7 @@ package catalog;
 service CatalogGrpc{
   rpc ValidateSeats (ValidateSeatRequest) returns (ValidateSeatResponse);
   rpc GetSeatPrices (GetSeatPricesRequest) returns (GetSeatPricesResponse);
-  rpc GetEventSummary ()
+  rpc GetEventSummary (GetEventSummeryRequest)returns (getEventSummeryResponse);
 }
 
 // ValidateSeats

@@ -1,5 +1,5 @@
 @HostAddress = http://localhost:5260
-@id = fa966ba9-c7b3-4051-8ce6-c4d8e5a9e727
+@id = a67b05a0-7151-415c-9826-ea268edc5cdf
 
 GET {{HostAddress}}/openapi/v1.json
 Accept: application/json
@@ -25,3 +25,9 @@ GET {{HostAddress}}/api/events/a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
 Accept: application/json
 
 ###
+GRPC grpc://127.0.0.1:5261/catalog.CatalogGrpc/GetSeatPrices
+Accept: application/json
+
+{
+  "event_id": "{{id}}"
+}
