@@ -35,7 +35,7 @@ message GetSeatPricesRequest{
 
 message GetSeatPricesResponse{
   string event_id = 1;
-  repeated SeatPricesInfo seat_prices = 1;
+  repeated SeatPricesInfo seat_prices = 2;
 }
 
 message SeatPricesInfo{

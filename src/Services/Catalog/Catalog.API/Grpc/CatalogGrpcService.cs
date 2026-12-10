@@ -5,10 +5,13 @@ using Common.Result;
 using Grpc.Core;
 using Protos;
 using Catalog.API.Extensions;
+using Catalog.Application.Features.Events.Queries.GetSeatPrices;
 
 namespace Catalog.API.Grpc;
 
-public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto>> handler) : CatalogGrpc.CatalogGrpcBase
+public class CatalogGrpcService(
+    IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto>> validateSeatHandler,
+    IQueryHandler<GetSeatPricesQuery, Result<GetSeatPricesDto>> getSeatPricesHandler) : CatalogGrpc.CatalogGrpcBase
 {
     public override async Task<ValidateSeatResponse> ValidateSeats(ValidateSeatRequest request, ServerCallContext context)
     {
@@ -26,7 +29,7 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
 
         var query = new ValidateSeatQuery{ EventId = eventId, EventSeatIds = seatIds };
         
-        var result = await handler.Handle(query);
+        var result = await validateSeatHandler.Handle(query);
 
         return result! switch
         {
@@ -35,9 +38,18 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
         };
     }
 
-    public override Task<GetSeatPricesResponse> GetSeatPrices(GetSeatPricesRequest request, ServerCallContext context)
+    public override async Task<GetSeatPricesResponse> GetSeatPrices(GetSeatPricesRequest request, ServerCallContext context)
     {
-        return base.GetSeatPrices(request, context);
+        if (!Guid.TryParse(request.EventId, out Guid eventId))
+            throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid event ID"));
+
+        var result = await getSeatPricesHandler.Handle(new GetSeatPricesQuery{ EventId = eventId});
+
+        return result! switch
+        {
+            GetSeatPricesDto dto => ToResponse(dto),
+            Error error => throw new RpcException(new Status(error.ToStatusCode(), error.Description))
+        };
     }
 
     private static ValidateSeatResponse ToResponse(ValidateSeatDto dto)
@@ -57,6 +69,19 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
             Price = s.Price.ToString(CultureInfo.InvariantCulture),
             Row = s.Row,
             Section = s.Section
+        }));
+
+        return reply;
+    }
+
+    private static GetSeatPricesResponse ToResponse(GetSeatPricesDto dto)
+    {
+        var reply = new GetSeatPricesResponse{ EventId = dto.EventId.ToString() };
+        
+        reply.SeatPrices.AddRange(dto.SeatPrices.Select(s => new SeatPricesInfo
+        {
+            Price = s.Price.ToString(CultureInfo.InvariantCulture),
+            SeatId = s.SeatId.ToString()
         }));
 
         return reply;
