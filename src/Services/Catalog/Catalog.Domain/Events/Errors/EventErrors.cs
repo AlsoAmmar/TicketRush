@@ -1,7 +1,7 @@
 using Catalog.Domain.Common;
 using Common.Result;
 
-namespace Catalog.Domain.Events.Errors;
+namespace Catalog.Domain.Events;
 
 public static class EventErrors
 {

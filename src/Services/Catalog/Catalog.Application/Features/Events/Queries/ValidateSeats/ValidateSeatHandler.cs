@@ -3,8 +3,8 @@ using Catalog.Application.Abstractions.Data;
 using Catalog.Application.Abstractions.Features;
 using Catalog.Application.Features.Events.Queries.GetEventById;
 using Catalog.Application.Features.Events.Queries.GetEventSeats;
-using Catalog.Domain.Events.Errors;
-using Catalog.Domain.Events.Errors.Enums;
+using Catalog.Domain.Events;
+using Catalog.Domain.Events.Enums;
 using Common.Result;
 using Microsoft.EntityFrameworkCore;
 

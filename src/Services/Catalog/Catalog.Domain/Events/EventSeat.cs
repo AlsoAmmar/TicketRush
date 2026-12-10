@@ -1,8 +1,8 @@
 using Catalog.Domain.Common;
-using Catalog.Domain.Events.Errors.Enums;
+using Catalog.Domain.Events.Enums;
 using Catalog.Domain.Venues;
 
-namespace Catalog.Domain.Events.Errors;
+namespace Catalog.Domain.Events;
 
 public class EventSeat : Entity
 {

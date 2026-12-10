@@ -1,5 +1,5 @@
 using Catalog.Application.Abstractions.Data;
-using Catalog.Domain.Events.Errors;
+using Catalog.Domain.Events;
 using Catalog.Domain.Venues;
 using Microsoft.EntityFrameworkCore;
 

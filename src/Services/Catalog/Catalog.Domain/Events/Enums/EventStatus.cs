@@ -1,7 +1,7 @@
-namespace Catalog.Domain.Events.Errors.Enums;
+namespace Catalog.Domain.Events.Enums;
 
 public enum EventStatus
 {
-    Available = 1,
-    Cancelled = 2
+    Available = 0,
+    Cancelled = 1
 }

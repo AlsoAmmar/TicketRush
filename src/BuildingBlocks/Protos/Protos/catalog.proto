@@ -6,8 +6,10 @@ package catalog;
 service CatalogGrpc{
   rpc ValidateSeats (ValidateSeatRequest) returns (ValidateSeatResponse);
   rpc GetSeatPrices (GetSeatPricesRequest) returns (GetSeatPricesResponse);
+  rpc GetEventSummary ()
 }
 
+// ValidateSeats
 message ValidateSeatRequest{
   string event_id = 1;
   repeated string event_seat_ids = 2;
@@ -29,6 +31,7 @@ message SeatInfo{
   string number = 6;
 }
 
+// GetSeatPrices
 message GetSeatPricesRequest{
   string event_id = 1;
 }
@@ -41,4 +44,21 @@ message GetSeatPricesResponse{
 message SeatPricesInfo{
   string seat_id = 1;
   string price = 2;
+}
+
+//GetEventSummery
+enum EventStatus {
+  EVENT_AVAILABLE = 0;
+  EVENT_CANCELLED = 1;
+}
+
+message GetEventSummeryRequest{
+  string event_id = 1;
+}
+
+message getEventSummeryResponse{
+  string event_name = 1;
+  string starts_at_utc = 2;
+  int32 seat_count = 3;
+  EventStatus event_status = 4;
 }

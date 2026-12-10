@@ -1,7 +1,7 @@
 using Catalog.Application.Abstractions.Caching;
 using Catalog.Application.Abstractions.Data;
 using Catalog.Application.Abstractions.Features;
-using Catalog.Domain.Events.Errors;
+using Catalog.Domain.Events;
 using Common.Result;
 using Microsoft.EntityFrameworkCore;
 
