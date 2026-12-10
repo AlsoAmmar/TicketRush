@@ -6,7 +6,7 @@ package catalog;
 service CatalogGrpc{
   rpc ValidateSeats (ValidateSeatRequest) returns (ValidateSeatResponse);
   rpc GetSeatPrices (GetSeatPricesRequest) returns (GetSeatPricesResponse);
-  rpc GetEventSummary (GetEventSummeryRequest)returns (getEventSummeryResponse);
+  rpc GetEventSummary (GetEventSummeryRequest)returns (GetEventSummeryResponse);
 }
 
 // ValidateSeats
@@ -48,15 +48,15 @@ message SeatPricesInfo{
 
 //GetEventSummery
 enum EventStatus {
-  EVENT_AVAILABLE = 0;
-  EVENT_CANCELLED = 1;
+  AVAILABLE = 0;
+  CANCELLED = 1;
 }
 
 message GetEventSummeryRequest{
   string event_id = 1;
 }
 
-message getEventSummeryResponse{
+message GetEventSummeryResponse{
   string event_name = 1;
   string starts_at_utc = 2;
   int32 seat_count = 3;

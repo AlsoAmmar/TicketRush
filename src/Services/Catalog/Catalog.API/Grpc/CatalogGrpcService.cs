@@ -5,13 +5,15 @@ using Common.Result;
 using Grpc.Core;
 using Protos;
 using Catalog.API.Extensions;
+using Catalog.Application.Features.Events.Queries.GetEventById;
 using Catalog.Application.Features.Events.Queries.GetSeatPrices;
 
 namespace Catalog.API.Grpc;
 
 public class CatalogGrpcService(
     IQueryHandler<ValidateSeatQuery, Result<ValidateSeatDto>> validateSeatHandler,
-    IQueryHandler<GetSeatPricesQuery, Result<GetSeatPricesDto>> getSeatPricesHandler) : CatalogGrpc.CatalogGrpcBase
+    IQueryHandler<GetSeatPricesQuery, Result<GetSeatPricesDto>> getSeatPricesHandler,
+    IQueryHandler<GetEventByIdQuery, Result<EventDto>> getEventSummeryHandler) : CatalogGrpc.CatalogGrpcBase
 {
     public override async Task<ValidateSeatResponse> ValidateSeats(ValidateSeatRequest request, ServerCallContext context)
     {
@@ -52,6 +54,20 @@ public class CatalogGrpcService(
         };
     }
 
+    public override async Task<GetEventSummeryResponse> GetEventSummary(GetEventSummeryRequest request, ServerCallContext context)
+    {
+        if (!Guid.TryParse(request.EventId, out Guid eventId))
+            throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid event ID"));
+    
+        var result = await getEventSummeryHandler.Handle(new GetEventByIdQuery { Id = eventId });
+
+        return result! switch
+        {
+            EventDto dto => ToResponse(dto),
+            Error error => throw new RpcException(new Status(error.ToStatusCode(), error.Description))
+        };
+    }
+
     private static ValidateSeatResponse ToResponse(ValidateSeatDto dto)
     {
         var reply = new ValidateSeatResponse
@@ -86,4 +102,24 @@ public class CatalogGrpcService(
 
         return reply;
     }
+    
+    private static GetEventSummeryResponse ToResponse(EventDto dto)
+    {
+        var reply = new GetEventSummeryResponse
+        {
+            EventName = dto.Name,
+            EventStatus = ToProto(dto.Status),
+            SeatCount = dto.SeatCount,
+            StartsAtUtc = dto.StartDate.ToString("0", CultureInfo.InvariantCulture)
+        };
+    
+        return reply;
+    }
+    
+    private static EventStatus ToProto(Catalog.Domain.Events.Enums.EventStatus status) => status switch
+    {
+        Domain.Events.Enums.EventStatus.Available => EventStatus.Available,
+        Domain.Events.Enums.EventStatus.Cancelled => EventStatus.Cancelled,
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Unmapped domain status")
+    };
 }
