@@ -24,7 +24,7 @@ internal sealed class GetEventHandler(ICatalogDbContext db, ICacheService cache)
                 events.EventSeats.Count
             )
         ).ToListAsync(cancellationToken: ct));
-
+        
         return eventSummery;
     }
 }

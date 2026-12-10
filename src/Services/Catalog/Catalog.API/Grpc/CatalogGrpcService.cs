@@ -35,6 +35,11 @@ public class CatalogGrpcService(IQueryHandler<ValidateSeatQuery, Result<Validate
         };
     }
 
+    public override Task<GetSeatPricesResponse> GetSeatPrices(GetSeatPricesRequest request, ServerCallContext context)
+    {
+        return base.GetSeatPrices(request, context);
+    }
+
     private static ValidateSeatResponse ToResponse(ValidateSeatDto dto)
     {
         var reply = new ValidateSeatResponse

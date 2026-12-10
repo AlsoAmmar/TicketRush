@@ -11,14 +11,14 @@ public class GetEventSeatHandler(ICatalogDbContext db, ICacheService cache) : IQ
 {
     public async Task<Result<List<EventSeatDto>>> Handle(GetEventSeatsQuery query)
     {
-        string cacheKey = $"eventSeats:{query.Id}";
+        string cacheKey = $"eventSeats:{query.EventId}";
 
         try
         {
             List<EventSeatDto> eventSeats = await cache.GetOrCreateAsync(
                 cacheKey,
                 async ct => await db.EventSeats.AsNoTracking()
-                    .Where(e => e.EventId == query.Id)
+                    .Where(e => e.EventId == query.EventId)
                     .Join(db.Events, s => s.EventId, e => e.Id,
                         (s, e) => new EventSeatDto(s.SeatId, s.Price, s.Status, e.Status))
                     .ToListAsync(ct)
@@ -28,7 +28,7 @@ public class GetEventSeatHandler(ICatalogDbContext db, ICacheService cache) : IQ
         }
         catch (ArgumentNullException)
         {
-            return EventErrors.NotFound(query.Id);
+            return EventErrors.NotFound(query.EventId);
         }
     }
 }

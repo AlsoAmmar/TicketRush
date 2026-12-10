@@ -32,7 +32,7 @@ public static class EventsEndpoint
 
         eventGroup.MapGet("/{id:guid}/seats", async (Guid id, IQueryHandler<GetEventSeatsQuery, Result<List<EventSeatDto>>> handler) =>
         {
-            Result<List<EventSeatDto>> result = await handler.Handle(new GetEventSeatsQuery { Id = id });
+            Result<List<EventSeatDto>> result = await handler.Handle(new GetEventSeatsQuery { EventId = id });
             return result! switch
             {
                 List<EventSeatDto> eventSeatsDtos => Results.Ok(eventSeatsDtos),

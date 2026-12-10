@@ -28,7 +28,7 @@ public class EventTests : IDisposable
     }
 
     [Fact]
-    public async Task HandleAsync_WhenNoProductExist_ReturnEmptyList()
+    public async Task HandleAsync_WhenNoEventExist_ReturnEmptyList()
     {
         var handler = new GetEventHandler(_dbContext, _cache);
 

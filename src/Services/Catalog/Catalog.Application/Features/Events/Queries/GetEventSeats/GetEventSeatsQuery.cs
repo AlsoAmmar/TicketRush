@@ -5,5 +5,5 @@ namespace Catalog.Application.Features.Events.Queries.GetEventSeats;
 
 public class GetEventSeatsQuery : IQuery<Result<List<EventSeatDto>>>
 {
-    public Guid Id { get; set; }
+    public Guid EventId { get; set; }
 }
